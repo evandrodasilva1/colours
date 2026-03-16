@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Evandro - 78791</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial, sans-serif;
+background:#f4f4f4;
+}
+
+section{
+width:400px;
+height:250px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+border-radius:10px;
+background:#ffffff;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+#hexCode{
+background:white;
+padding:10px 20px;
+border-radius:6px;
+font-weight:bold;
+font-size:22px;
+margin-bottom:20px;
+border:1px solid #ccc;
+}
+
+button{
+padding:12px 20px;
+font-size:18px;
+cursor:pointer;
+border:none;
+border-radius:6px;
+background:#333;
+color:white;
+}
+
+button:hover{
+background:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<section id="colorSection">
+
+<div id="hexCode">#FFFFFF</div>
+
+<button id="btn">
+<i class="fa-solid fa-palette"></i> Change Colour
+</button>
+
+</section>
+
+<script>
+
+function getRandomNumber(max){
+return Math.floor(Math.random()*max);
+}
+
+const hexCharacters = [
+"0","1","2","3","4","5","6","7","8","9",
+"A","B","C","D","E","F"
+];
+
+const button = document.getElementById("btn");
+const section = document.getElementById("colorSection");
+const hexCode = document.getElementById("hexCode");
+
+button.addEventListener("click", () => {
+
+let colour = "#";
+
+for(let i = 0; i < 6; i++){
+
+let randomIndex = getRandomNumber(16);
+
+colour += hexCharacters[randomIndex];
+
+}
+
+section.style.backgroundColor = colour;
+
+hexCode.textContent = colour;
+
+});
+
+</script>
+
+</body>
+</html>
